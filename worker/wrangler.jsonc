@@ -1,0 +1,25 @@
+{
+  // LiteDesk 信令服务。部署：在本目录运行 npx wrangler deploy
+  // TURN（可选）：npx wrangler secret put TURN_KEY_ID / TURN_KEY_API_TOKEN
+  "name": "litedesk",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // 自定义域名（可选）：*.workers.dev 在中国大陆被墙，大陆用户需要自定义域名。
+  // 部署时加 --domain desk.example.com，或者取消下一行的注释：
+  // "routes": [{ "pattern": "desk.example.com", "custom_domain": true }],
+  "workers_dev": true,
+  "assets": {
+    "directory": "../web",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "ratelimits": [
+    { "name": "VIEWER_LIMIT", "namespace_id": "4101", "simple": { "limit": 30, "period": 60 } },
+    { "name": "TURN_LIMIT", "namespace_id": "4102", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

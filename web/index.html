@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiteDesk 远程控制</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="connect" class="center">
+  <form id="form" class="card" autocomplete="off" novalidate>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <h1>LiteDesk</h1>
+    </div>
+    <p class="sub">输入对方发给你的连接密钥</p>
+    <label for="key">连接密钥</label>
+    <input id="key" placeholder="482913-K7QM9-XTR2B" spellcheck="false" autocapitalize="characters">
+    <label for="name">你的名字 <span class="muted">（对方和其他人会看到）</span></label>
+    <input id="name" maxlength="40" placeholder="可不填">
+    <button id="go" type="submit">连接</button>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="foot">画面和键鼠走 WebRTC 端到端加密。密钥只在本机用来计算签名，不会发给任何服务器。</p>
+  </form>
+</main>
+
+<section id="view" hidden>
+  <video id="video" autoplay muted playsinline disablepictureinpicture tabindex="0"></video>
+  <div id="cursors" aria-hidden="true"></div>
+  <div id="bar" class="bar">
+    <span id="badge" class="badge">连接中</span>
+    <button id="btnPeers" type="button" title="在线的人">1 人</button>
+    <button id="btnCtl" type="button" class="toggle on" title="打开/关闭你的鼠标键盘控制">控制：开</button>
+    <button id="btnMic" type="button" class="toggle" title="开/关你的麦克风（所有人都能听到）">麦克风：关</button>
+    <button id="btnSpk" type="button" class="toggle on" title="开/关你这边听到的声音">声音：开</button>
+    <select id="selQ" title="画质">
+      <option value="auto">画质：自动</option>
+      <option value="smooth">画质：流畅</option>
+      <option value="balanced">画质：均衡</option>
+      <option value="hd">画质：高清</option>
+    </select>
+    <button id="btnFs" type="button">全屏</button>
+    <button id="btnKeys" type="button">组合键</button>
+    <button id="btnStats" type="button">统计</button>
+    <button id="btnBye" type="button" class="danger">断开</button>
+    <div id="keysMenu" class="menu" hidden>
+      <button type="button" data-combo="MetaLeft">Win</button>
+      <button type="button" data-combo="AltLeft+Tab">Alt+Tab</button>
+      <button type="button" data-combo="MetaLeft+KeyD">Win+D 显示桌面</button>
+      <button type="button" data-combo="MetaLeft+KeyE">Win+E 资源管理器</button>
+      <button type="button" data-combo="ControlLeft+ShiftLeft+Escape">Ctrl+Shift+Esc 任务管理器</button>
+      <button type="button" data-combo="AltLeft+F4">Alt+F4</button>
+      <button type="button" data-combo="PrintScreen">PrtSc</button>
+    </div>
+    <div id="peersMenu" class="menu peers" hidden></div>
+  </div>
+  <pre id="stats" class="stats" hidden></pre>
+  <div id="toast" class="toast" hidden><span id="toastText"></span><button id="toastBtn" type="button" hidden></button></div>
+  <textarea id="clipHolder" class="offscreen" aria-hidden="true" tabindex="-1"></textarea>
+</section>
+
+<div id="probe" class="probe" hidden></div>
+<script src="crypto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# 编译产物
+*.exe
+*.test
+
+# Cloudflare Worker 本地状态和生成文件
+worker/.wrangler/
+worker/node_modules/
+worker/worker-configuration.d.ts
+worker/.dev.vars
+.dev.vars
+*.exe~
